@@ -5,6 +5,7 @@ import AuthPage from "./pages/AuthPage.jsx";
 import ExpensesTab from "./pages/ExpensesTab.jsx";
 import GroupPage from "./pages/GroupPage.jsx";
 import GroupsPage from "./pages/GroupsPage.jsx";
+import ReportsTab from "./pages/ReportsTab.jsx";
 import SettleTab from "./pages/SettleTab.jsx";
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/groups/:groupId" element={<GroupPage />}>
             <Route index element={<ExpensesTab />} />
             <Route path="settle" element={<SettleTab />} />
+            <Route path="reports" element={<ReportsTab />} />
           </Route>
         </Route>
       </Routes>
