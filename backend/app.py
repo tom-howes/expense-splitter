@@ -1,14 +1,50 @@
-from flask import Flask
-from flask_cors import CORS
+import os
+from datetime import date, datetime
+from decimal import Decimal
 
-app = Flask(__name__)
-CORS(app)
+import mysql.connector
+from flask import Flask, jsonify
+from flask.json.provider import DefaultJSONProvider
+
+from db import DatabaseError
 
 
-@app.route("/api/health")
-def health():
-    return {"status": "ok"}
 
+class JSONProvider(DefaultJSONProvider):
+    """Send DECIMAL columns as numbers and dates as YYYY-MM-DD."""
+
+    @staticmethod
+    def default(o):
+        if isinstance(o, Decimal):
+            return float(o)
+        if isinstance(o, (date, datetime)):
+            return o.isoformat()
+        return DefaultJSONProvider.default(o)
+
+
+def create_app():
+    app = Flask(__name__)
+    app.json = JSONProvider(app)
+    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+    @app.errorhandler(DatabaseError)
+    def handle_db_error(e):
+        return jsonify(error=e.message), e.status
+
+    @app.errorhandler(mysql.connector.Error)
+    def handle_mysql_error(e):
+        app.logger.exception(e)
+        return jsonify(error="Database error. Please try again."), 500
+
+    @app.route("/api/health")
+    def health():
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=int(os.getenv("PORT", 5000)))
