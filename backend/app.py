@@ -8,6 +8,7 @@ from flask.json.provider import DefaultJSONProvider
 
 from auth import bp as auth_bp
 from db import DatabaseError
+from groups import bp as groups_bp
 
 
 
@@ -47,6 +48,7 @@ def create_app():
         return {"status": "ok"}
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(groups_bp)
 
     return app
 
