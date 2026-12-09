@@ -10,6 +10,7 @@ from auth import bp as auth_bp
 from db import DatabaseError
 from expenses import bp as expenses_bp
 from groups import bp as groups_bp
+from settlements import bp as settlements_bp
 
 
 
@@ -51,6 +52,7 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(groups_bp)
     app.register_blueprint(expenses_bp)
+    app.register_blueprint(settlements_bp)
 
     return app
 
