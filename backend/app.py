@@ -6,6 +6,7 @@ import mysql.connector
 from flask import Flask, jsonify
 from flask.json.provider import DefaultJSONProvider
 
+from auth import bp as auth_bp
 from db import DatabaseError
 
 
@@ -32,6 +33,10 @@ def create_app():
     def handle_db_error(e):
         return jsonify(error=e.message), e.status
 
+    @app.errorhandler(ValueError)
+    def handle_bad_request(e):
+        return jsonify(error=str(e)), 400
+
     @app.errorhandler(mysql.connector.Error)
     def handle_mysql_error(e):
         app.logger.exception(e)
@@ -40,6 +45,8 @@ def create_app():
     @app.route("/api/health")
     def health():
         return {"status": "ok"}
+
+    app.register_blueprint(auth_bp)
 
     return app
 
