@@ -451,6 +451,68 @@ a.ledger-row:hover {
   text-align: center;
 }
 
+/* Balances */
+
+.balance {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.3;
+}
+
+.balance-amount {
+  font-weight: 600;
+}
+
+.totals {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.totals-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Segmented choice */
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segmented label {
+  padding: 6px 14px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border-left: 1px solid var(--line-strong);
+}
+
+.segmented label:first-child {
+  border-left: none;
+}
+
+.segmented label.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 1.5rem;
