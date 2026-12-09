@@ -3,6 +3,7 @@ import { useOutletContext } from "react-router-dom";
 import { api, formatDate, formatMoney } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import ExpenseDetail from "../components/ExpenseDetail.jsx";
+import ExpenseForm from "../components/ExpenseForm.jsx";
 import Modal from "../components/Modal.jsx";
 
 function monthLabel(dateString) {
@@ -18,6 +19,7 @@ export default function ExpensesTab() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [viewing, setViewing] = useState(null);
+  const [editing, setEditing] = useState(null);
 
   const load = useCallback(() => {
     return api
@@ -32,6 +34,7 @@ export default function ExpensesTab() {
 
   function changed() {
     setViewing(null);
+    setEditing(null);
     load();
     reloadGroup();
   }
@@ -83,6 +86,9 @@ export default function ExpensesTab() {
             ))}
           </select>
         </div>
+        <button className="btn" onClick={() => setEditing("new")}>
+          Add expense
+        </button>
       </div>
 
       {expenses.length === 0 ? (
@@ -121,7 +127,25 @@ export default function ExpensesTab() {
 
       {viewing && (
         <Modal title="Expense" onClose={() => setViewing(null)}>
-          <ExpenseDetail expenseId={viewing} onEdit={() => {}} onDeleted={changed} />
+          <ExpenseDetail
+            expenseId={viewing}
+            onEdit={(data) => {
+              setViewing(null);
+              setEditing(data);
+            }}
+            onDeleted={changed}
+          />
+        </Modal>
+      )}
+
+      {editing && (
+        <Modal title={editing === "new" ? "Add expense" : "Edit expense"} onClose={() => setEditing(null)}>
+          <ExpenseForm
+            group={group}
+            existing={editing === "new" ? null : editing}
+            onSaved={changed}
+            onCancel={() => setEditing(null)}
+          />
         </Modal>
       )}
     </div>

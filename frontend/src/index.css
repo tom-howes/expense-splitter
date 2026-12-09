@@ -609,6 +609,116 @@ a.ledger-row:hover {
   font-weight: 700;
 }
 
+/* Expense form */
+
+input.price {
+  width: 105px;
+}
+
+fieldset.split {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+fieldset.split legend {
+  font-weight: 700;
+  padding: 0 8px 0 0;
+}
+
+.pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2px 16px;
+}
+
+.pick-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.pick-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.pick-list label .num {
+  margin-left: auto;
+}
+
+.pct-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pct-input input {
+  width: 80px;
+  text-align: right;
+}
+
+.item-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.items > .btn {
+  align-self: flex-start;
+}
+
+.adjustment-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.form-total {
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 1.5rem;
