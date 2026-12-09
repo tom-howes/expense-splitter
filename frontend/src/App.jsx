@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth.jsx";
 import Layout from "./components/Layout.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
+import ExpensesTab from "./pages/ExpensesTab.jsx";
+import GroupPage from "./pages/GroupPage.jsx";
 import GroupsPage from "./pages/GroupsPage.jsx";
 
 export default function App() {
@@ -12,6 +14,9 @@ export default function App() {
         <Route path="/register" element={<AuthPage mode="register" />} />
         <Route element={<Layout />}>
           <Route path="/" element={<GroupsPage />} />
+          <Route path="/groups/:groupId" element={<GroupPage />}>
+            <Route index element={<ExpensesTab />} />
+          </Route>
         </Route>
       </Routes>
     </AuthProvider>

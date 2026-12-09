@@ -513,6 +513,102 @@ a.ledger-row:hover {
   outline-offset: -2px;
 }
 
+/* Group page */
+
+.back-link {
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.group-balance {
+  text-align: right;
+}
+
+.group-balance-amount {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.filters input[type="search"] {
+  width: 250px;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.month-head {
+  padding: 0 4px;
+}
+
+@media (max-width: 700px) {
+  .group-balance {
+    text-align: left;
+  }
+
+  .filters,
+  .filters input[type="search"] {
+    width: 100%;
+  }
+}
+
+/* Expense receipt */
+
+.receipt-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.receipt-detail-total {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.lines caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding-bottom: 4px;
+}
+
+.lines td {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lines td + td {
+  padding-left: 12px;
+}
+
+.lines-total td {
+  font-weight: 700;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 1.5rem;
