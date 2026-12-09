@@ -433,6 +433,24 @@ a.ledger-row:hover {
   margin-bottom: 14px;
 }
 
+/* Login and register */
+
+.auth {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 72px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: 1.5rem;
