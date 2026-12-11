@@ -2,7 +2,7 @@ import json
 
 from flask import Blueprint, g, jsonify
 
-from auth import body, login_required
+from auth import body, login_required, to_amount, to_date, to_int
 from db import call, call_one, query
 
 bp = Blueprint("expenses", __name__, url_prefix="/api")
@@ -18,16 +18,22 @@ def _expense_args(data):
     participants = data.get("participants") or []
     if split_method == "itemized":
         participants = []
+    items = data.get("items") or []
+    adjustments = data.get("adjustments") or []
+    for item in items:
+        item["price"] = to_amount(item.get("price"), "Item price")
+    for adjustment in adjustments:
+        adjustment["amount"] = to_amount(adjustment.get("amount"), "Tax, discount or credit amount")
     return (
-        int(data["category_id"]),
-        int(data["paid_by"]),
-        data["description"].strip(),
-        data["subtotal"],
+        to_int(data["category_id"], "Category"),
+        to_int(data["paid_by"], "Paid by"),
+        str(data["description"]).strip(),
+        to_amount(data["subtotal"], "Amount"),
         split_method,
-        data.get("expense_date") or None,
+        to_date(data.get("expense_date"), "Date"),
         json.dumps(participants),
-        json.dumps(data.get("items") or []),
-        json.dumps(data.get("adjustments") or []),
+        json.dumps(items),
+        json.dumps(adjustments),
     )
 
 

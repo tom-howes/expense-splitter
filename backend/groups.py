@@ -1,6 +1,6 @@
 from flask import Blueprint, g, jsonify
 
-from auth import body, login_required
+from auth import body, login_required, to_int
 from db import call, call_one, query
 
 bp = Blueprint("groups", __name__, url_prefix="/api/groups")
@@ -92,5 +92,5 @@ def leave_group(group_id):
 @login_required
 def transfer_admin(group_id):
     data = body("user_id")
-    call("sp_transfer_admin", (g.user_id, group_id, int(data["user_id"])))
+    call("sp_transfer_admin", (g.user_id, group_id, to_int(data["user_id"], "Member")))
     return get_group(group_id)

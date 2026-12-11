@@ -45,6 +45,15 @@ def create_app():
         app.logger.exception(e)
         return jsonify(error="Database error. Please try again."), 500
 
+    @app.errorhandler(RuntimeError)
+    def handle_setup_error(e):
+        app.logger.error(e)
+        return jsonify(error=str(e)), 500
+
+    @app.errorhandler(404)
+    def not_found(e):
+        return jsonify(error="Not found."), 404
+
     @app.route("/api/health")
     def health():
         return {"status": "ok"}
@@ -60,4 +69,4 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True, port=int(os.getenv("PORT", 5000)))
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1", port=int(os.getenv("PORT", 5000)))

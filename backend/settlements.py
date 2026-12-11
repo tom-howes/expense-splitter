@@ -1,6 +1,6 @@
 from flask import Blueprint, g, jsonify, request
 
-from auth import login_required
+from auth import login_required, to_date
 from db import call, call_one
 
 bp = Blueprint("settlements", __name__, url_prefix="/api")
@@ -24,15 +24,15 @@ def regenerate(group_id):
 @login_required
 def complete(settlement_id):
     data = request.get_json(silent=True) or {}
-    call("sp_complete_settlement", (g.user_id, settlement_id, data.get("date_paid") or None))
+    call("sp_complete_settlement", (g.user_id, settlement_id, to_date(data.get("date_paid"), "Date paid")))
     return "", 204
 
 
 @bp.get("/groups/<int:group_id>/reports/categories")
 @login_required
 def spending_by_category(group_id):
-    date_from = request.args.get("from") or None
-    date_to = request.args.get("to") or None
+    date_from = to_date(request.args.get("from"), "From date")
+    date_to = to_date(request.args.get("to"), "To date")
     return jsonify(call_one("sp_report_spending_by_category", (g.user_id, group_id, date_from, date_to)))
 
 

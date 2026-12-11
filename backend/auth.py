@@ -1,3 +1,4 @@
+from datetime import date
 from functools import wraps
 
 from flask import Blueprint, g, jsonify, request, session
@@ -27,6 +28,31 @@ def body(*required):
     if missing:
         raise ValueError(f"Missing field: {', '.join(missing)}")
     return data
+
+
+def to_int(value, field):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{field} must be a whole number.") from None
+
+
+def to_amount(value, field):
+    try:
+        amount = round(float(value), 2)
+    except (TypeError, ValueError):
+        raise ValueError(f"{field} must be a number.") from None
+    return amount
+
+
+def to_date(value, field):
+    """Accept an empty value or a YYYY-MM-DD date string."""
+    if value in (None, ""):
+        return None
+    try:
+        return date.fromisoformat(str(value)).isoformat()
+    except ValueError:
+        raise ValueError(f"{field} must be a date (YYYY-MM-DD).") from None
 
 
 def _public_user(row):
