@@ -9,7 +9,12 @@ async function request(method, path, body) {
     options.body = JSON.stringify(body);
   }
 
-  const res = await fetch(`/api${path}`, options);
+  let res;
+  try {
+    res = await fetch(`/api${path}`, options);
+  } catch {
+    throw new Error("Can't reach the server. Check that the backend is running.");
+  }
   if (res.status === 204) return null;
 
   let data = null;
@@ -20,7 +25,11 @@ async function request(method, path, body) {
   }
 
   if (!res.ok) {
-    const error = new Error(data?.error || `Request failed (${res.status})`);
+    const fallback =
+      res.status >= 500
+        ? "Can't reach the server. Check that the backend is running."
+        : `Request failed (${res.status})`;
+    const error = new Error(data?.error || fallback);
     error.status = res.status;
     throw error;
   }
